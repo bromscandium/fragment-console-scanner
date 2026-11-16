@@ -5,10 +5,10 @@ import json
 import sys
 from collections.abc import Callable
 
-from fragment_gifts.client import FragmentClient
-from fragment_gifts.config import ATTRIBUTES, MODES, SITE_RESULT_CAP
-from fragment_gifts.models import Gift, ScanOptions
-from fragment_gifts.parser import api_url, attribute_values, next_offset, parse_gifts
+from .client import FragmentClient
+from .config import ATTRIBUTES, MODES, SITE_RESULT_CAP
+from .models import Gift, ScanOptions
+from .parser import api_url, attribute_values, next_offset, parse_gifts
 
 
 def normalize(values: list[str]) -> list[str]:

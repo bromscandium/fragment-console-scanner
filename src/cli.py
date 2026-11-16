@@ -1,22 +1,22 @@
-"""Command line entry point: `fragment-gifts`."""
+"""Command line entry point: `fragment-console-scanner`."""
 
 import argparse
 import asyncio
 import sys
 
-from fragment_gifts.client import RateLimited
-from fragment_gifts.config import MODES, SORTS
-from fragment_gifts.help_text import HELP
-from fragment_gifts.models import ScanOptions
-from fragment_gifts.output import print_table, progress, save
-from fragment_gifts.scanner import scan
+from .client import RateLimited
+from .config import MODES, SORTS
+from .help_text import HELP
+from .models import ScanOptions
+from .output import print_table, progress, save
+from .scanner import scan
 
 
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(
-        prog="fragment-gifts",
+        prog="fragment-console-scanner",
         description="Fast scanner for fragment.com gifts",
-        epilog="Full help with examples: fragment-gifts help (Ukrainian: fragment-gifts help uk)",
+        epilog="Full help with examples: fragment-console-scanner help (Ukrainian: fragment-console-scanner help uk)",
     )
     p.add_argument("-b", "--backdrop", action="append", default=[], help="backdrop color, e.g. Black (repeatable)")
     p.add_argument("-m", "--model", action="append", default=[], help="model (repeatable)")

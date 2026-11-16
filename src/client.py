@@ -5,8 +5,8 @@ import json
 
 import httpx
 
-from fragment_gifts.config import BASE_URL, USER_AGENT
-from fragment_gifts.parser import collection_slugs
+from .config import BASE_URL, USER_AGENT
+from .parser import collection_slugs
 
 RETRIES = 5
 

@@ -1,4 +1,4 @@
-# fragment.com gifts scanner
+# fragment-console-scanner
 
 **English** | [Українська](README.uk.md)
 
@@ -9,27 +9,27 @@ Fast scanner for gifts on [fragment.com/gifts](https://fragment.com/gifts): filt
 Requires [uv](https://docs.astral.sh/uv/). It installs Python and dependencies on the first run.
 
 ```bash
-git clone https://github.com/bromscandium/fragment.com.git
-cd fragment.com
-uv run fragment-gifts -b black --max 40
+git clone https://github.com/bromscandium/fragment-console-scanner.git
+cd fragment-console-scanner
+uv run fragment-console-scanner -b black --max 40
 ```
 
 Full help (the same text as below):
 
 ```bash
-uv run fragment-gifts help
+uv run fragment-console-scanner help
 ```
 
 Short argparse help:
 
 ```bash
-uv run fragment-gifts -h
+uv run fragment-console-scanner -h
 ```
 
 ## Project layout
 
 ```text
-src/fragment_gifts/
+src/
   cli.py        argument parsing, entry point
   scanner.py    scan collections, paginate, filter, sort
   client.py     async HTTP client, retries, rate-limit detection
@@ -43,13 +43,13 @@ src/fragment_gifts/
 ## Help
 
 ```text
-fragment-gifts: fast scanner for gifts on fragment.com/gifts
+fragment-console-scanner: fast scanner for gifts on fragment.com/gifts
 
 USAGE
-  uv run fragment-gifts [options]
-  uv run fragment-gifts help          this help
-  uv run fragment-gifts help uk       this help in Ukrainian
-  uv run fragment-gifts -h            short argparse help
+  uv run fragment-console-scanner [options]
+  uv run fragment-console-scanner help          this help
+  uv run fragment-console-scanner help uk       this help in Ukrainian
+  uv run fragment-console-scanner -h            short argparse help
 
 FILTERS (each can be repeated, case-insensitive)
   -b, --backdrop NAME     backdrop color, e.g. Black, "Onyx Black"
@@ -74,25 +74,25 @@ OUTPUT
 
 EXAMPLES
   # everything with a black backdrop up to 40 TON you can buy right away
-  uv run fragment-gifts -b black --max 40
+  uv run fragment-console-scanner -b black --max 40
 
   # 5 cheapest auctions with a black backdrop
-  uv run fragment-gifts -b black --mode auction -n 5
+  uv run fragment-console-scanner -b black --mode auction -n 5
 
   # two colors, price 20-60, both buy now and auctions
-  uv run fragment-gifts -b black -b "onyx black" --min 20 --max 60 --mode all
+  uv run fragment-console-scanner -b black -b "onyx black" --min 20 --max 60 --mode all
 
   # a specific model in a specific collection
-  uv run fragment-gifts -c lolpop -m "choco pop" -n 10
+  uv run fragment-console-scanner -c lolpop -m "choco pop" -n 10
 
   # model + backdrop + symbol
-  uv run fragment-gifts -c instantramen -m mushroom -b black -s key --mode all
+  uv run fragment-console-scanner -c instantramen -m mushroom -b black -s key --mode all
 
   # save the result
-  uv run fragment-gifts -b black --max 40 -o black_under40.csv
+  uv run fragment-console-scanner -b black --max 40 -o black_under40.csv
 
   # sold items with a black backdrop, most expensive first
-  uv run fragment-gifts -b black --mode sold --sort price_desc -n 20
+  uv run fragment-console-scanner -b black --mode sold --sort price_desc -n 20
 
 STATUSES IN OUTPUT
   buy now     can be bought right away at the shown price

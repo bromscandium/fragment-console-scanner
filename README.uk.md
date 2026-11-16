@@ -1,4 +1,4 @@
-# fragment.com gifts scanner
+# fragment-console-scanner
 
 [English](README.md) | **Українська**
 
@@ -9,27 +9,27 @@
 Потрібен лише [uv](https://docs.astral.sh/uv/). Під час першого запуску він сам поставить Python і залежності.
 
 ```bash
-git clone https://github.com/bromscandium/fragment.com.git
-cd fragment.com
-uv run fragment-gifts -b black --max 40
+git clone https://github.com/bromscandium/fragment-console-scanner.git
+cd fragment-console-scanner
+uv run fragment-console-scanner -b black --max 40
 ```
 
 Повна довідка українською (той самий текст, що нижче):
 
 ```bash
-uv run fragment-gifts help uk
+uv run fragment-console-scanner help uk
 ```
 
 Коротка довідка argparse:
 
 ```bash
-uv run fragment-gifts -h
+uv run fragment-console-scanner -h
 ```
 
 ## Структура проєкту
 
 ```text
-src/fragment_gifts/
+src/
   cli.py        розбір аргументів, точка входу
   scanner.py    обхід колекцій, пагінація, фільтри, сортування
   client.py     асинхронний HTTP-клієнт, повтори, виявлення rate limit
@@ -43,13 +43,13 @@ src/fragment_gifts/
 ## Довідка
 
 ```text
-fragment-gifts: швидкий сканер подарунків на fragment.com/gifts
+fragment-console-scanner: швидкий сканер подарунків на fragment.com/gifts
 
 ЗАПУСК
-  uv run fragment-gifts [параметри]
-  uv run fragment-gifts help          довідка англійською
-  uv run fragment-gifts help uk       ця довідка
-  uv run fragment-gifts -h            коротка довідка argparse
+  uv run fragment-console-scanner [параметри]
+  uv run fragment-console-scanner help          довідка англійською
+  uv run fragment-console-scanner help uk       ця довідка
+  uv run fragment-console-scanner -h            коротка довідка argparse
 
 ФІЛЬТРИ (кожен можна вказати кілька разів, регістр не важливий)
   -b, --backdrop NAME     колір фону, напр. Black, "Onyx Black"
@@ -74,25 +74,25 @@ fragment-gifts: швидкий сканер подарунків на fragment.c
 
 ПРИКЛАДИ
   # усе з чорним фоном до 40 TON, що можна купити одразу
-  uv run fragment-gifts -b black --max 40
+  uv run fragment-console-scanner -b black --max 40
 
   # 5 найдешевших аукціонів з чорним фоном
-  uv run fragment-gifts -b black --mode auction -n 5
+  uv run fragment-console-scanner -b black --mode auction -n 5
 
   # два кольори, ціна 20-60, і купівля, і аукціони
-  uv run fragment-gifts -b black -b "onyx black" --min 20 --max 60 --mode all
+  uv run fragment-console-scanner -b black -b "onyx black" --min 20 --max 60 --mode all
 
   # конкретна модель у конкретній колекції
-  uv run fragment-gifts -c lolpop -m "choco pop" -n 10
+  uv run fragment-console-scanner -c lolpop -m "choco pop" -n 10
 
   # модель + фон + символ
-  uv run fragment-gifts -c instantramen -m mushroom -b black -s key --mode all
+  uv run fragment-console-scanner -c instantramen -m mushroom -b black -s key --mode all
 
   # зберегти результат
-  uv run fragment-gifts -b black --max 40 -o black_under40.csv
+  uv run fragment-console-scanner -b black --max 40 -o black_under40.csv
 
   # що продали з чорним фоном, найдорожчі
-  uv run fragment-gifts -b black --mode sold --sort price_desc -n 20
+  uv run fragment-console-scanner -b black --mode sold --sort price_desc -n 20
 
 СТАТУСИ У ВИВОДІ
   buy now     можна купити одразу за вказаною ціною

@@ -1,13 +1,13 @@
-"""Full help texts printed by `fragment-gifts help` and `fragment-gifts help uk`."""
+"""Full help texts printed by `fragment-console-scanner help` and `fragment-console-scanner help uk`."""
 
 HELP_EN = """\
-fragment-gifts: fast scanner for gifts on fragment.com/gifts
+fragment-console-scanner: fast scanner for gifts on fragment.com/gifts
 
 USAGE
-  uv run fragment-gifts [options]
-  uv run fragment-gifts help          this help
-  uv run fragment-gifts help uk       this help in Ukrainian
-  uv run fragment-gifts -h            short argparse help
+  uv run fragment-console-scanner [options]
+  uv run fragment-console-scanner help          this help
+  uv run fragment-console-scanner help uk       this help in Ukrainian
+  uv run fragment-console-scanner -h            short argparse help
 
 FILTERS (each can be repeated, case-insensitive)
   -b, --backdrop NAME     backdrop color, e.g. Black, "Onyx Black"
@@ -32,25 +32,25 @@ OUTPUT
 
 EXAMPLES
   # everything with a black backdrop up to 40 TON you can buy right away
-  uv run fragment-gifts -b black --max 40
+  uv run fragment-console-scanner -b black --max 40
 
   # 5 cheapest auctions with a black backdrop
-  uv run fragment-gifts -b black --mode auction -n 5
+  uv run fragment-console-scanner -b black --mode auction -n 5
 
   # two colors, price 20-60, both buy now and auctions
-  uv run fragment-gifts -b black -b "onyx black" --min 20 --max 60 --mode all
+  uv run fragment-console-scanner -b black -b "onyx black" --min 20 --max 60 --mode all
 
   # a specific model in a specific collection
-  uv run fragment-gifts -c lolpop -m "choco pop" -n 10
+  uv run fragment-console-scanner -c lolpop -m "choco pop" -n 10
 
   # model + backdrop + symbol
-  uv run fragment-gifts -c instantramen -m mushroom -b black -s key --mode all
+  uv run fragment-console-scanner -c instantramen -m mushroom -b black -s key --mode all
 
   # save the result
-  uv run fragment-gifts -b black --max 40 -o black_under40.csv
+  uv run fragment-console-scanner -b black --max 40 -o black_under40.csv
 
   # sold items with a black backdrop, most expensive first
-  uv run fragment-gifts -b black --mode sold --sort price_desc -n 20
+  uv run fragment-console-scanner -b black --mode sold --sort price_desc -n 20
 
 STATUSES IN OUTPUT
   buy now     can be bought right away at the shown price
@@ -65,13 +65,13 @@ NOTES
 """
 
 HELP_UK = """\
-fragment-gifts: швидкий сканер подарунків на fragment.com/gifts
+fragment-console-scanner: швидкий сканер подарунків на fragment.com/gifts
 
 ЗАПУСК
-  uv run fragment-gifts [параметри]
-  uv run fragment-gifts help          довідка англійською
-  uv run fragment-gifts help uk       ця довідка
-  uv run fragment-gifts -h            коротка довідка argparse
+  uv run fragment-console-scanner [параметри]
+  uv run fragment-console-scanner help          довідка англійською
+  uv run fragment-console-scanner help uk       ця довідка
+  uv run fragment-console-scanner -h            коротка довідка argparse
 
 ФІЛЬТРИ (кожен можна вказати кілька разів, регістр не важливий)
   -b, --backdrop NAME     колір фону, напр. Black, "Onyx Black"
@@ -96,25 +96,25 @@ fragment-gifts: швидкий сканер подарунків на fragment.c
 
 ПРИКЛАДИ
   # усе з чорним фоном до 40 TON, що можна купити одразу
-  uv run fragment-gifts -b black --max 40
+  uv run fragment-console-scanner -b black --max 40
 
   # 5 найдешевших аукціонів з чорним фоном
-  uv run fragment-gifts -b black --mode auction -n 5
+  uv run fragment-console-scanner -b black --mode auction -n 5
 
   # два кольори, ціна 20-60, і купівля, і аукціони
-  uv run fragment-gifts -b black -b "onyx black" --min 20 --max 60 --mode all
+  uv run fragment-console-scanner -b black -b "onyx black" --min 20 --max 60 --mode all
 
   # конкретна модель у конкретній колекції
-  uv run fragment-gifts -c lolpop -m "choco pop" -n 10
+  uv run fragment-console-scanner -c lolpop -m "choco pop" -n 10
 
   # модель + фон + символ
-  uv run fragment-gifts -c instantramen -m mushroom -b black -s key --mode all
+  uv run fragment-console-scanner -c instantramen -m mushroom -b black -s key --mode all
 
   # зберегти результат
-  uv run fragment-gifts -b black --max 40 -o black_under40.csv
+  uv run fragment-console-scanner -b black --max 40 -o black_under40.csv
 
   # що продали з чорним фоном, найдорожчі
-  uv run fragment-gifts -b black --mode sold --sort price_desc -n 20
+  uv run fragment-console-scanner -b black --mode sold --sort price_desc -n 20
 
 СТАТУСИ У ВИВОДІ
   buy now     можна купити одразу за вказаною ціною

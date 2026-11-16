@@ -3,8 +3,8 @@
 import html
 import re
 
-from fragment_gifts.config import BASE_URL
-from fragment_gifts.models import Gift
+from .config import BASE_URL
+from .models import Gift
 
 _ITEM_RE = re.compile(r'<a href="/gift/([a-z0-9]+)-(\d+)[^"]*" class="tm-grid-item">(.*?)</a>', re.S)
 _NAME_RE = re.compile(r'class="item-name">([^<]*)<')

@@ -1,14 +1,18 @@
 [project]
-name = "fragment-gifts"
+name = "fragment-console-scanner"
 version = "0.1.0"
-description = "Fast CLI scanner for fragment.com gifts (filter by backdrop, model, symbol, price)"
+description = "Fast console scanner for fragment.com gifts (filter by backdrop, model, symbol, price)"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["httpx>=0.27"]
 
 [project.scripts]
-fragment-gifts = "fragment_gifts.cli:main"
+fragment-console-scanner = "src.cli:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+# All modules live directly in src/, which is the package itself.
+[tool.hatch.build.targets.wheel]
+packages = ["src"]

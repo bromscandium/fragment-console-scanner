@@ -5,7 +5,7 @@ import json
 import sys
 from dataclasses import asdict, fields
 
-from fragment_gifts.models import Gift
+from .models import Gift
 
 
 def print_table(gifts: list[Gift]) -> None:
