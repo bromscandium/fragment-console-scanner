@@ -1,81 +1,108 @@
 # fragment.com gifts scanner
 
-Швидкий сканер подарунків на [fragment.com/gifts](https://fragment.com/gifts): фільтр за кольором фону, моделлю, символом, колекцією та ціною, результат одразу в консолі.
+**English** | [Українська](README.uk.md)
 
-Один файл, залежності прописані в ньому (PEP 723), потрібен лише [uv](https://docs.astral.sh/uv/).
+Fast scanner for gifts on [fragment.com/gifts](https://fragment.com/gifts): filter by backdrop color, model, symbol, collection and price, and get the list right in the console.
 
-```bash
-uv run fragment_gifts.py -b black --max 40
-```
+## Quick start
 
-Ту саму довідку, що нижче, виводить команда:
+Requires [uv](https://docs.astral.sh/uv/). It installs Python and dependencies on the first run.
 
 ```bash
-uv run fragment_gifts.py help
+git clone https://github.com/bromscandium/fragment.com.git
+cd fragment.com
+uv run fragment-gifts -b black --max 40
 ```
 
-## Довідка
+Full help (the same text as below):
+
+```bash
+uv run fragment-gifts help
+```
+
+Short argparse help:
+
+```bash
+uv run fragment-gifts -h
+```
+
+## Project layout
 
 ```text
-fragment_gifts.py: швидкий сканер подарунків на fragment.com/gifts
+src/fragment_gifts/
+  cli.py        argument parsing, entry point
+  scanner.py    scan collections, paginate, filter, sort
+  client.py     async HTTP client, retries, rate-limit detection
+  parser.py     HTML parsing of catalog pages
+  models.py     Gift and ScanOptions data classes
+  output.py     console table, CSV/JSON export, progress
+  config.py     constants (URLs, modes, sorts)
+  help_text.py  full help texts (English, Ukrainian)
+```
 
-ЗАПУСК
-  uv run fragment_gifts.py [параметри]
-  uv run fragment_gifts.py help          ця довідка
-  uv run fragment_gifts.py -h            коротка довідка argparse
+## Help
 
-ФІЛЬТРИ (кожен можна вказати кілька разів, регістр не важливий)
-  -b, --backdrop NAME     колір фону, напр. Black, "Onyx Black"
-  -m, --model NAME        модель, напр. "Choco Pop"
-  -s, --symbol NAME       символ, напр. Key
-  -c, --collection SLUG   колекція, напр. lolpop (за замовч. усі колекції)
-  -q, --query TEXT        пошук як у полі пошуку на сайті (номер, текст)
-  --min TON               мінімальна ціна
-  --max TON               максимальна ціна
+```text
+fragment-gifts: fast scanner for gifts on fragment.com/gifts
 
-РЕЖИМ
-  --mode buy              купити одразу, кнопка "Buy for" (за замовч.)
-  --mode auction          аукціони ("On auction") і "Available" (лише ставки)
+USAGE
+  uv run fragment-gifts [options]
+  uv run fragment-gifts help          this help
+  uv run fragment-gifts help uk       this help in Ukrainian
+  uv run fragment-gifts -h            short argparse help
+
+FILTERS (each can be repeated, case-insensitive)
+  -b, --backdrop NAME     backdrop color, e.g. Black, "Onyx Black"
+  -m, --model NAME        model, e.g. "Choco Pop"
+  -s, --symbol NAME       symbol, e.g. Key
+  -c, --collection SLUG   collection, e.g. lolpop (default: all collections)
+  -q, --query TEXT        same as the site's search box (number, text)
+  --min TON               minimum price
+  --max TON               maximum price
+
+MODE
+  --mode buy              buy right away, "Buy for" button (default)
+  --mode auction          auctions ("On auction") and "Available" (bids only)
   --mode all              buy + auction
-  --mode sold             продані
+  --mode sold             sold items
 
-ВИВІД
-  --sort price_asc        від дешевших (за замовч.); також price_desc, listed, ending
-  -n, --limit N           показати лише перші N
-  -o, --out FILE          зберегти в .csv або .json (синонім: --csv)
-  -j, --concurrency N     паралельних запитів (за замовч. 4)
+OUTPUT
+  --sort price_asc        cheapest first (default); also price_desc, listed, ending
+  -n, --limit N           show only the first N
+  -o, --out FILE          save to .csv or .json (alias: --csv)
+  -j, --concurrency N     parallel requests (default 4)
 
-ПРИКЛАДИ
-  # усе з чорним фоном до 40 TON, що можна купити одразу
-  uv run fragment_gifts.py -b black --max 40
+EXAMPLES
+  # everything with a black backdrop up to 40 TON you can buy right away
+  uv run fragment-gifts -b black --max 40
 
-  # 5 найдешевших аукціонів з чорним фоном
-  uv run fragment_gifts.py -b black --mode auction -n 5
+  # 5 cheapest auctions with a black backdrop
+  uv run fragment-gifts -b black --mode auction -n 5
 
-  # два кольори, ціна 20-60, і купівля, і аукціони
-  uv run fragment_gifts.py -b black -b "onyx black" --min 20 --max 60 --mode all
+  # two colors, price 20-60, both buy now and auctions
+  uv run fragment-gifts -b black -b "onyx black" --min 20 --max 60 --mode all
 
-  # конкретна модель у конкретній колекції
-  uv run fragment_gifts.py -c lolpop -m "choco pop" -n 10
+  # a specific model in a specific collection
+  uv run fragment-gifts -c lolpop -m "choco pop" -n 10
 
-  # модель + фон + символ
-  uv run fragment_gifts.py -c instantramen -m mushroom -b black -s key --mode all
+  # model + backdrop + symbol
+  uv run fragment-gifts -c instantramen -m mushroom -b black -s key --mode all
 
-  # зберегти результат
-  uv run fragment_gifts.py -b black --max 40 -o black_under40.csv
+  # save the result
+  uv run fragment-gifts -b black --max 40 -o black_under40.csv
 
-  # що продали з чорним фоном, найдорожчі
-  uv run fragment_gifts.py -b black --mode sold --sort price_desc -n 20
+  # sold items with a black backdrop, most expensive first
+  uv run fragment-gifts -b black --mode sold --sort price_desc -n 20
 
-СТАТУСИ У ВИВОДІ
-  buy now     можна купити одразу за вказаною ціною
-  auction     аукціон, ціна = поточна ставка
-  available   аукціон без ставок, ціна = мінімальна ставка
-  sold        продано, ціна = за скільки продали
+STATUSES IN OUTPUT
+  buy now     can be bought right away at the shown price
+  auction     auction, price = current highest bid
+  available   auction with no bids yet, price = minimum bid
+  sold        sold, price = sale price
 
-ПРИМІТКИ
-  Fragment на кілька хвилин перекидає на головну, якщо запитів забагато.
-  Скрипт тоді пише про обмеження; зачекай або зменш -j.
-  Сайт віддає максимум ~1200 лотів на один запит; якщо впреш у це, звузь фільтри.
+NOTES
+  Fragment redirects to its home page for a few minutes if you send too many requests.
+  The script then reports the rate limit; wait or lower -j.
+  The site returns at most ~1200 items per query; if you hit that, narrow the filters.
 
 ```
